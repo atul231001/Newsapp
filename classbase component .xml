@@ -1,0 +1,319 @@
+// Class base component >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+// App.js
+import './App.css';
+import React, { Component } from 'react';
+import Navbar from './Components/Navbar';
+import News from './Components/News';
+import About from './Components/about';
+import { Route, Switch, BrowserRouter } from 'react-router-dom';
+import LoadingBar from 'react-top-loading-bar'
+
+export default class App extends Component {
+  pageSize = 8
+  apiKey=process.env.REACT_APP_NEWS_API
+  constructor() {
+    super();
+    this.state = {
+      theme: 'white' // Initial theme is 'light'
+    };
+  }
+  setProgress = (progress) => {
+    this.setState({progress: progress})
+  }
+
+  handleDark = () => {
+    // Toggle between light and dark themes
+    if (this.state.theme === 'light') {
+      this.setState({ theme: 'dark' });
+      document.body.style.backgroundColor = 'black';
+    } else {
+      this.setState({ theme: 'light' });
+      document.body.style.backgroundColor = 'white';
+    }
+  }
+  render() {
+    return (
+      <div>
+        <BrowserRouter>
+          <Navbar state={this.state} handleDark={this.handleDark} />
+          <div style={{ paddingTop: '31px' }}>
+            <LoadingBar
+              color='red'
+              progress={this.state.progress}
+
+            />
+            <Switch>
+              <Route exact path="/">
+                <News setProgress={this.setProgress} key="home" country="us" apiKey={this.apiKey} category="general" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/general">
+                <News setProgress={this.setProgress} key="general" country="us" apiKey={this.apiKey} category="general" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/sports">
+                <News setProgress={this.setProgress} key='sports' country="us" apiKey={this.apiKey} category="sports" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/technology">
+                <News setProgress={this.setProgress} key='technology' country="us" apiKey={this.apiKey} category="technology" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/business">
+                <News setProgress={this.setProgress} key='business' country="us" apiKey={this.apiKey} category="business" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/science">
+                <News setProgress={this.setProgress} key="science" country="us" apiKey={this.apiKey} category="science" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/entertainment">
+                <News setProgress={this.setProgress} key="entertainment" country="us" category="entertainment" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/health">
+                <News setProgress={this.setProgress} key="health" country="us" category="health" pageSize={this.pageSize} />
+              </Route>
+              <Route exact path="/about">
+                <About category="about" state={this.state} handleDark={this.handleDark} />
+              </Route>
+            </Switch>
+          </div>
+        </BrowserRouter>
+      </div>
+    );
+  }
+}
+
+//Navbar.js=============================================================================================================================================
+import React, { Component } from 'react'
+import logo from './news.jpg'
+import { Link } from 'react-router-dom'
+
+export default class Navbar extends Component {
+  render() {
+    return (
+      <div>
+        <>
+          <nav className={`navbar navbar-expand-lg border border-${this.props.state} navbar-dark navbar=${this.props.state} bg-dark bg=${this.props.state}`}style={{position:'fixed',zIndex:'1000',width:'100%'}}>
+            <Link to='/'><img src={logo} style={{height: '50px', width: '100px'}} alt="News logo" className="navbar-brand"/></Link>
+            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span className="navbar-toggler-icon"></span>
+            </button>
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul className="navbar-nav mr-auto">
+                <li className={`nav-item `}>
+                  <Link className="nav-link " to="/"><b>Home</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/general"><b>General</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/sports"><b>Sports</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/technology"><b>Technology</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/business"><b>Business</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/entertainment"><b>Entertainment</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/health"><b>Health</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/science"><b>Science</b></Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/about"><b>About</b></Link>
+                </li>
+              </ul>
+              <div className={`custom-control navbar-nav mr-8 custom-switch text-${this.props.state}`} onClick={this.props.handleDark} style={{marginRight:'8px'}}>
+                <input type="checkbox" className="custom-control-input" id="customSwitch1" />
+                <label className="custom-control-label" htmlFor="customSwitch1">Dark Mode</label>
+              </div>
+              <form className="form-inline my-2 my-lg-0">
+                <input className="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" />
+                <button className="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+              </form>
+            </div>
+          </nav>
+        </>
+      </div>
+    )
+  }
+}
+//About.js
+
+import React, { Component } from 'react'
+import Self from './self.jpg'
+
+export class about extends Component {
+    render(){
+    return (
+        <div>
+            <>
+                <div className=" container md-2 my-3 card " style={{ maxwidth: '540px', backgroundColor: this.props.state === 'dark' ? 'grey' : 'white', color: this.props.state === 'dark' ? 'white' : 'black' }}>
+                    <div className="row g-0">
+                        <div className="col-md-4">
+                            <img src={Self} alt='This is My .......' style={{width: "400px",marginLeft:"-15px",marginRight:"107px",marginBottom:"1px"}} className="img-fluid"/>
+                        </div>
+                        <div className="col-md-8">
+                            <div className="card-body">
+                                <h5 className="card-title">Card title</h5>
+                                <p className="">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer .</p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </>
+        </div>
+    )
+}
+}
+export default about
+
+//newsitem.js===================================================================================================
+
+import React, { Component } from 'react'
+
+export default class newsItem extends Component {
+    render() {
+        let { title, description, imageUrl, url, time, company,companyName } = this.props;
+        return (
+            
+                <>
+                    <div className="card" >
+                        <img src={imageUrl} className="card-img-top" alt="..." />
+                        <span className="position-absolute top-0 start-100 translate-middle badge bg-info text-dark">
+                        {companyName}
+                        </span>
+                        <div className="card-body">
+                            <h5 className='card-title'>{title}</h5>
+                            <p className="card-text">{description}</p>
+                            <p className='card-text'><small className='text-muted'>By {company} on {new Date(time).toUTCString()}</small></p>
+                            <a href={url} className='btn btn-outline-info'><b>Read More</b></a>
+                        </div>
+                    </div>
+
+                </>
+           
+        )
+    }
+}
+
+//news.js===================================================================================================================================
+
+import React, { Component } from 'react';
+import NewsItem from './newsItem';
+import Loading from './loading';
+import PropTypes from 'prop-types';
+import InfiniteScroll from 'react-infinite-scroll-component';
+// import './body.css'
+export class News extends Component {
+    static defaultProps = {
+        pageSize: 8,
+        category: 'business',
+        country: 'us',
+    };
+
+    static propTypes = {
+        pageSize: PropTypes.number,
+        category: PropTypes.string,
+        country: PropTypes.string,
+    };
+
+    capitalizeFirstLetter = (string) => {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    };
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            articles: [],
+            page: 1,
+            loading: true,
+            totalArticles: 0,
+        };
+        document.title = `${this.capitalizeFirstLetter(this.props.category)} - News App`;
+    }
+
+    async updateNews() {
+        this.props.setProgress(10)
+        const apiKey = '34b9053f9d394b98a97073275d9affc4';
+        let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${apiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+        this.setState({ loading: true });
+        let data = await fetch(url);
+        this.props.setProgress(30)
+        let parsedData = await data.json();
+        this.props.setProgress(50)
+        this.setState({
+            articles: parsedData.articles,
+            totalArticles: parsedData.totalResults,
+            loading: false,
+        });
+        this.props.setProgress(100)
+    }
+
+    async componentDidMount() {
+        this.updateNews();
+    }
+
+    fetchMoreData = async () => {
+        const apiKey = '34b9053f9d394b98a97073275d9affc4';
+        this.setState({ page: this.state.page + 1 });
+        let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${apiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+        let data = await fetch(url);
+        let parsedData = await data.json();
+        this.setState({
+            articles: this.state.articles.concat(parsedData.articles),
+            loading:false
+        });
+    };
+
+    render() {
+        return (
+            <>
+                <h2 style={{ textAlign: 'center', marginTop: '50px' }}>
+                    <b>News Top  - {this.capitalizeFirstLetter(this.props.category)} Headlines</b>
+                </h2>
+                {this.state.loading && (
+                <div style={{ height: '10px', textAlign: 'center' }}>
+                    <Loading />
+                </div>
+            )}
+
+                <InfiniteScroll
+                 className="scroll-container"
+                    dataLength={this.state.articles.length}
+                    next={this.fetchMoreData}
+                    hasMore={this.state.articles.length !== this.state.totalArticles}
+                    loader={<Loading />}
+                >
+                    <div className='my-3'style={{ marginLeft: '50px', marginRight: '50px' }} >
+                        <div className='row my-2'>
+                            {this.state.articles.map((element) => {
+                                return (
+                                    <div className='col-md-3 my-2'  key={`${element.url}-${element.index}`}>
+                                        <NewsItem
+                                            title={element.title ? element.title.slice(0, 50) : 'Title Not Found'}
+                                            description={element.description ? element.description.slice(0, 60) : 'Error Description Not Found'}
+                                            imageUrl={
+                                                element.urlToImage
+                                                    ? element.urlToImage
+                                                    : 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Image_not_available.png/640px-Image_not_available.png'
+                                            }
+                                            url={element.url}
+                                            time={element.publishedAt}
+                                            company={element.author ? element.author : 'unknown'}
+                                            companyName={element.source.name}
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </InfiniteScroll>
+            </>
+        );
+    }
+}
+
+export default News
+

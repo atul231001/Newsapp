@@ -1,0 +1,15 @@
+import React, { Component } from 'react'
+
+export default class loading extends Component {
+    render() {
+        return (
+            <div>
+                <div className="text-center">
+                    <div className="spinner-border" role="status">
+                        <span className="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+}
